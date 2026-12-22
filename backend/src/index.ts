@@ -16,7 +16,7 @@ import { webGuard } from './webauth.js';
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // behind a reverse proxy / PaaS; needed for correct rate-limit IPs
-app.use(helmet());
+app.use((helmet as any)());
 // Native apps send no Origin header; this only governs the web/PWA build.
 app.use(cors({ origin: config.corsOrigins.length ? config.corsOrigins : false, credentials: true }));
 // The raw bytes are kept because Paystack signs the exact body it sends, so we must check that, not a re-encoded copy.
@@ -26,12 +26,12 @@ app.get('/health', (_req, res) => res.json({ ok: true }));
 // Code endpoints send email and can be guessed against, so they get a tighter limit.
 app.use(
   ['/auth/forgot-password', '/auth/reset-password', '/auth/verify-email', '/auth/resend-verification'],
-  rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false }),
+  (rateLimit as any)({ windowMs: 60 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false }),
 );
 app.use(
   '/auth',
   webGuard(config.corsOrigins),
-  rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false }),
+  (rateLimit as any)({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false }),
   authRouter,
   recoveryRouter,
 );
@@ -41,7 +41,7 @@ app.use('/billing', billingRouter);
 app.use('/ads', adsRouter);
 app.use(
   '/vitals',
-  rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }),
+  (rateLimit as any)({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false }),
   vitalsRouter,
 );
 
