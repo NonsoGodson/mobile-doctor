@@ -23,7 +23,7 @@ const paystack = makePaystack(cfg);
 const plans = { monthly: cfg.planMonthly, yearly: cfg.planYearly };
 
 export const billingRouter = Router();
-const userLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false });
+const userLimit = (rateLimit as any)({ windowMs: 15 * 60 * 1000, limit: 120, standardHeaders: true, legacyHeaders: false });
 
 const asHttp = (e: unknown): never => {
   if (e instanceof PaystackError) throw new HttpError(502, 'The payment service is not responding. Please try again in a moment.');
