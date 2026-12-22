@@ -1,0 +1,19 @@
+MOBILE DOCTOR - FULL SOURCE (latest)
+
+app\      the phone + web app (breathing rate, reminders, report, insights, ads, store buttons, Paystack web payments, new icon)
+backend\  the server for Render (Express + Postgres, Paystack)
+
+This contains every source file I have worked on. It does NOT contain things that only exist on your laptop:
+node_modules, the generated android folder, your .env files and signing keys. Keep those where they are.
+
+HOW TO USE
+ App:      copy the contents of "app" over C:\mdoc (Replace when asked), then in C:\mdoc:
+             npm install --legacy-peer-deps
+             npx expo install expo-notifications expo-print expo-sharing react-native-google-mobile-ads
+             npx expo prebuild --platform android --clean
+             cd android ; .\gradlew.bat app:assembleRelease
+ Backend:  copy "backend" over your backend folder, run  npm install  then  npm run build  and  npm test,
+           run db\schema.sql against your database again (safe to repeat), push to GitHub; Render redeploys.
+ Settings you must add yourself are in the earlier notes: PAYSTACK_* variables on Render, AdMob ids and store links
+ in C:\mdoc\.env (EXPO_PUBLIC_ADMOB_*, EXPO_PUBLIC_PLAYSTORE_URL, EXPO_PUBLIC_APPSTORE_URL).
+Never put .env files or keystores on GitHub.
