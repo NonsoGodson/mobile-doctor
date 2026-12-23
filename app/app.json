@@ -49,15 +49,22 @@
         "expo-build-properties",
         {
           "android": {
-            "minSdkVersion": 26
+            "minSdkVersion": 26,
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(...); }\n-keep class androidx.work.impl.** { *; }"
           }
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "web": {
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "cc72e606-1775-44ba-acc6-401d6dc062c1"
+      }
     }
   }
 }
