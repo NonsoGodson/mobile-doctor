@@ -13,7 +13,7 @@ import { useMeds } from '../meds/store';
 import { Chip } from '../components/Chip';
 import { View } from 'react-native';
 
-const TYPES: VitalType[] = ['bp', 'glucose', 'heart_rate', 'resp_rate', 'weight', 'temperature'];
+const TYPES: VitalType[] = ['bp', 'glucose', 'heart_rate', 'resp_rate', 'spo2', 'weight', 'temperature'];
 const RANGES = [30, 90];
 
 export default function ReportScreen({ navigation }: any) {
